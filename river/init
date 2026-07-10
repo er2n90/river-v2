@@ -1,0 +1,93 @@
+#!/bin/sh
+wlr-randr --output HDMI-A-1 --mode 1920x1080@144
+
+# +-----------------------------------------------------------------+
+# | River Window Manager - Pure Black Minimalist Config             |
+# +-----------------------------------------------------------------+
+
+# Variables
+MOD="Super"
+
+# -------------------------------------------------------------------
+# AESTHETICS & BORDERS (Pure Black Minimalist)
+# -------------------------------------------------------------------
+# Set border width to 1px (or 0 if you want absolutely no borders)
+# -------------------------------------------------------------------
+# AESTHETICS & BORDERS (Pure Black Minimalist)
+# -------------------------------------------------------------------
+# Set border width to 1px (or 0 if you want absolutely no borders)
+riverctl border-width 1
+
+# Color scheme: Pure black everything (#000000)
+riverctl background-color 0x000000
+riverctl border-color-focused 0x000000
+riverctl border-color-unfocused 0x000000
+riverctl border-color-urgent 0x000000
+
+# 1. Start ONLY ONE instance of wideriver in the background
+wideriver --layout left --stack dwindle --count-master 1 --ratio-master 0.50 &
+
+# 2. Tell River to actually use wideriver for handling layouts!
+riverctl default-layout wideriver
+# -------------------------------------------------------------------
+# KEYBINDS (Custom Mappings)
+# -------------------------------------------------------------------
+
+# Increase brightness by 5%
+riverctl map normal None XF86MonBrightnessUp spawn "brightnessctl set +5%"
+
+# Decrease brightness by 5%
+riverctl map normal None XF86MonBrightnessDown spawn "brightnessctl set 5%-"
+
+
+# Core System Commands
+riverctl map normal $MOD Q close
+riverctl map normal $MOD Return spawn foot
+riverctl map normal $MOD D spawn "rofi -show drun"
+riverctl map normal $MOD Shift E exit
+
+# Window States
+riverctl map normal $MOD F toggle-fullscreen
+riverctl map normal $MOD space toggle-float
+
+# Directional Window Focus (Arrow Keys)
+riverctl map normal $MOD Up focus-view up
+riverctl map normal $MOD Down focus-view down
+riverctl map normal $MOD Left focus-view left
+riverctl map normal $MOD Right focus-view right
+
+# Mouse Bindings (Drag & Resize)
+riverctl map-pointer normal $MOD BTN_LEFT move-view
+riverctl map-pointer normal $MOD BTN_RIGHT resize-view
+# Audio
+# Volume control using multimedia keys
+riverctl map normal None XF86AudioRaiseVolume spawn 'pamixer -i 5'
+riverctl map normal None XF86AudioLowerVolume spawn 'pamixer -d 5'
+riverctl map normal None XF86AudioMute        spawn 'pamixer -t'
+
+# OPTIONAL: Keep these active even if the screen is locked
+riverctl map-pointer normal None XF86AudioRaiseVolume spawn 'pamixer -i 5'
+riverctl map-pointer normal None XF86AudioLowerVolume spawn 'pamixer -d 5'
+riverctl map-pointer normal None XF86AudioMute        spawn 'pamixer -t'
+# -------------------------------------------------------------------
+# WORKSPACES & TAG MANAGEMENT
+# -------------------------------------------------------------------
+# Minimal 1-9 workspace mapping using Super + [1-9]
+# Scroll up to switch to the previous workspace
+riverctl map normal Super Button4 focus-previous-tags
+
+# Scroll down to switch to the next workspace
+riverctl map normal Super Button5 focus-next-tags
+# Map trackpad/mouse behavior (optional but recommended for laptops)
+riverctl set-repeat 50 300
+# Auto Start
+# Autostart applications via riverctl
+riverctl spawn "waybar"
+riverctl spawn "mako"
+riverctl spawn "swaybg -i /home/eren/Downloads/wp6942344-white-minimalist-wallpapers.jpg"
+riverctl spawn "foot --server"
+# Auto-lock after 10 minutes (600s) and manage screen power
+riverctl spawn "swayidle -w \
+    timeout 600 'hyprlock' \
+    timeout 610 'wlr-randr --off' resume 'wlr-randr --on' \
+    before-sleep 'hyprlock'"

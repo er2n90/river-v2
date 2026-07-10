@@ -1,0 +1,23 @@
+# General settings
+set linenumbers
+set constantshow
+set softwrap
+set autoindent
+set tabsize 4
+set tabstospaces
+
+# All-white interface colors
+set colorbold white
+set errorcolor white
+set functioncolor white
+set keycolor white
+set numbercolor white
+set promptcolor white
+set selectedcolor white,white
+set statuscolor white
+set stripecolor white
+set titlecolor white
+set scrollercolor white
+
+# Global default text color
+set minibar

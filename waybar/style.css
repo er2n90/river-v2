@@ -1,0 +1,62 @@
+/* Reset defaults */
+* {
+    font-family: "JetBrains Mono", "Noto Sans", sans-serif;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+/* The main bar wrapper */
+window#waybar {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* Base style for every module */
+#workspaces,
+#clock,
+#pulseaudio,
+#network,
+#battery,
+#tray {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 0 12px;
+}
+
+/* Workspace button styling */
+#workspaces button {
+    padding: 0 8px;
+    color: #555555; /* Dim gray for inactive workspaces */
+    background-color: transparent;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+    color: #ffffff; /* Bright white for active workspace */
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    color: #ff3333;
+}
+
+/* Dim the text slightly for warning states to keep it clean */
+#battery.warning {
+    color: #ffaa00;
+}
+
+#battery.critical {
+    color: #ff3333;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#tray menu {
+    background-color: #000000;
+    color: #ffffff;
+}
